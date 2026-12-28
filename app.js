@@ -1075,3 +1075,5 @@ muat();
 document.querySelectorAll("#sidebar nav button").forEach(b => {
   b.textContent = b.textContent.replace(/^[^\p{L}]+/u, "").trim();
 });
+
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");
