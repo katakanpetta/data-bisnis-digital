@@ -293,3 +293,33 @@ dialog form div button { flex: 1; }
   .kartu .angka { font-size: 24px; }
   th, td { padding: 9px 10px; }
 }
+
+/* ---------- Poles khusus HP ---------- */
+@media (max-width: 768px) {
+  header { gap: 8px; padding: 10px 12px; }
+  header h1 { font-size: 15px; white-space: nowrap; }
+  #status-sync { font-size: 11px; padding: 3px 8px; }
+  #tombol-admin {
+    padding: 8px 12px;
+    font-size: 13px;
+    white-space: nowrap;
+    flex: none;
+  }
+  #tombol-menu { padding: 7px 10px; flex: none; }
+
+  main { padding: 14px 12px 30px; }
+  main h2 { font-size: 16px; margin: 22px 0 10px; }
+
+  /* Kartu jd 2 kolom, ga numpuk 1-1 lg */
+  .kartu-baris { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .kartu { padding: 14px; }
+  .kartu .label { font-size: 11px; }
+  .kartu .angka { font-size: 22px; letter-spacing: -.4px; }
+  .kartu .ket { font-size: 12px; }
+
+  .panel { padding: 14px; margin-bottom: 12px; }
+  th, td { font-size: 13px; padding: 8px; }
+
+  .btn-utama { width: 100%; margin-right: 0; padding: 12px; }
+  input, select, textarea { font-size: 16px; }
+}
