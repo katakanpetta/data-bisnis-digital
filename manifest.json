@@ -1,0 +1,11 @@
+{
+  "name": "BISNIS DIGITAL",
+  "short_name": "BisDig",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#fafafa",
+  "theme_color": "#000000",
+  "icons": [
+    { "src": "icon.png", "sizes": "1024x1024", "type": "image/png", "purpose": "any" }
+  ]
+}
