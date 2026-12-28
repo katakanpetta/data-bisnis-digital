@@ -323,3 +323,26 @@ dialog form div button { flex: 1; }
   .btn-utama { width: 100%; margin-right: 0; padding: 12px; }
   input, select, textarea { font-size: 16px; }
 }
+
+/* ---------- Tabel & halaman lain di HP ---------- */
+@media (max-width: 768px) {
+  /* Tabel bs digeser halus, ga motong isi */
+  .panel { -webkit-overflow-scrolling: touch; }
+  .panel table { min-width: 540px; }
+  td { white-space: nowrap; }
+  td:last-child { white-space: normal; }
+
+  /* Tombol Edit/Hapus ga numpuk berantakan */
+  .btn-edit, .btn-hapus { padding: 7px 10px; margin: 0 4px 6px 0; }
+
+  /* Kartu kelompok 1 kolom, isinya daftar nama */
+  #isi .kartu-baris .kartu { min-width: 0; }
+
+  /* Popup hampir full layar, enak diisi */
+  dialog { width: 94vw; padding: 20px 16px; border-radius: 14px; }
+  dialog form div button { padding: 12px; }
+
+  /* Sidebar lbh ramping */
+  #sidebar { width: 248px; }
+  #sidebar nav button { padding: 11px 12px; font-size: 15px; }
+}
