@@ -203,9 +203,17 @@ function kartuPengumuman(p, admin) {
     </div>` : ""}
   </div>`;
 }
-const pengumumanUrut = () => [...(data.Pengumuman || [])]
-  .sort((a, b) => String(b.Tanggal).localeCompare(String(a.Tanggal)) ||
-    Number(b.ID) - Number(a.ID));
+const pengumumanUrut = () => {
+  const hariIni = new Date();
+  hariIni.setHours(0, 0, 0, 0);
+  return [...(data.Pengumuman || [])].sort((a, b) => {
+    const ta = new Date(a.Tanggal), tb = new Date(b.Tanggal);
+    const lewatA = ta < hariIni, lewatB = tb < hariIni;
+    if (lewatA !== lewatB) return lewatA ? 1 : -1;
+    return (lewatA ? tb - ta : ta - tb)
+      || Number(b.ID) - Number(a.ID);
+  });
+};
 
 function tabelTanggungan() {
   const baris = (data.Mahasiswa || []).map(m => {
