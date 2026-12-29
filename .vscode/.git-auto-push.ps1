@@ -1,5 +1,5 @@
 
-Set-Location (Split-Path $PSScriptRoot -Parent)
+Set-Location $PSScriptRoot
 
 git add -A
 
