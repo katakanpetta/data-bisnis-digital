@@ -9,6 +9,14 @@
   --garis:#e5e7eb;
   --latar:#f6f7f9;
   --radius:16px;
+  --ink:#111827;
+  --muted:#64748b;
+  --accent:#f97316;
+  --pale:#ffedd5;
+  --teal:#f97316;
+  --paper:#f6f7f9;
+  --line:#e5e7eb;
+  --white:#ffffff;
 }
 *{box-sizing:border-box}
 [hidden]{display:none !important}
