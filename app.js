@@ -1199,3 +1199,44 @@ tampilkan = function (tab) {
 tandaiTabBawah(tabAktif);
 beriLabelTabel();
 if (tabAktif === "beranda") percantikBeranda();
+
+// ===== Tombol instal aplikasi =====
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("sw.js").catch(() => {});
+}
+
+const tombolInstal = document.createElement("button");
+tombolInstal.id = "tombol-instal";
+tombolInstal.type = "button";
+tombolInstal.textContent = "⬇ Instal App";
+tombolInstal.hidden = true;
+document.querySelector("header").insertBefore(
+  tombolInstal, document.querySelector("#tombol-admin"));
+
+const sudahInstal = window.matchMedia("(display-mode: standalone)").matches
+  || navigator.standalone === true;
+const iniIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+
+let promptInstal = null;
+window.addEventListener("beforeinstallprompt", e => {
+  e.preventDefault();
+  promptInstal = e;
+  if (!sudahInstal) tombolInstal.hidden = false;
+});
+
+if (iniIOS && !sudahInstal) tombolInstal.hidden = false;
+
+tombolInstal.addEventListener("click", async () => {
+  if (promptInstal) {
+    promptInstal.prompt();
+    const hasil = await promptInstal.userChoice;
+    if (hasil.outcome === "accepted") tombolInstal.hidden = true;
+    promptInstal = null;
+  } else if (iniIOS) {
+    alert("Di iPhone: pencet tombol Share di Safari, trs pilih 'Add to Home Screen'.");
+  }
+});
+
+window.addEventListener("appinstalled", () => {
+  tombolInstal.hidden = true;
+});
