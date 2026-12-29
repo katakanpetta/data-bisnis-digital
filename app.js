@@ -8,7 +8,11 @@ let tabAktif = "beranda";
 let bulanDipilih = new Date().toISOString().slice(0, 7);
 let matkulKelompok = "";
 
-
+const isoLokal = d => d.getFullYear() + "-" +
+  String(d.getMonth() + 1).padStart(2, "0") + "-" +
+  String(d.getDate()).padStart(2, "0");
+let tglTerpilih = isoLokal(new Date());
+let bulanKalender = tglTerpilih.slice(0, 7);
 
 const isi = document.querySelector("#isi");
 const menuAdmin = document.querySelector("#menu-admin");
