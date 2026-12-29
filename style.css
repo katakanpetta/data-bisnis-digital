@@ -309,3 +309,23 @@ dialog form div button{flex:1}
   box-shadow:0 6px 16px rgba(249,115,22,.35);
 }
 #tombol-instal:hover{background:var(--oren-gelap)}
+
+/* ===== Banner pengumuman urgent ===== */
+#pengumuman-urgent{margin-bottom:14px;display:grid;gap:10px}
+.urgent-item{
+  background:linear-gradient(120deg,var(--oren),#ea580c);
+  color:#fff;border-radius:18px;padding:16px 18px;
+  box-shadow:0 12px 28px rgba(249,115,22,.4);
+  animation:urgent-denyut 1.6s ease-in-out infinite;
+}
+@keyframes urgent-denyut{
+  0%,100%{box-shadow:0 12px 28px rgba(249,115,22,.35)}
+  50%{box-shadow:0 12px 34px rgba(249,115,22,.65)}
+}
+.urgent-label{
+  display:inline-block;background:#fff;color:#ea580c;
+  font-size:11px;font-weight:900;letter-spacing:.06em;
+  padding:3px 10px;border-radius:99px;margin-bottom:8px;
+}
+.urgent-item h3{margin:0 0 4px;font-size:18px}
+.urgent-item p{margin:0;font-size:14px;opacity:.95}
