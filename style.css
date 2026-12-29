@@ -301,3 +301,11 @@ dialog form div button{flex:1}
   #tombol-admin{padding:8px 12px;font-size:12.5px}
   .panel-tabel td>*{margin-left:auto}
 }
+
+#tombol-instal{
+  background:var(--oren);color:#fff;border:0;border-radius:99px;
+  padding:9px 15px;cursor:pointer;font-family:inherit;
+  font-size:13px;font-weight:800;white-space:nowrap;flex:none;
+  box-shadow:0 6px 16px rgba(249,115,22,.35);
+}
+#tombol-instal:hover{background:var(--oren-gelap)}
