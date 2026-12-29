@@ -1,90 +1,47 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>BISNIS DIGITAL</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
-  <link rel="manifest" href="manifest.json">
-  <meta name="theme-color" content="#111827">
-  <link rel="apple-touch-icon" href="icon-192.png">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Web Kelas</title>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <aside id="sidebar">
-    <div class="logo"><img src="icon-192.png" alt="Logo"> BISNIS DIGITAL</div>
-
-    <nav id="menu-umum">
-      <button data-tab="beranda">Beranda</button>
-      <button data-tab="tugas">Tugas</button>
-      <button data-tab="jadwal">Jadwal &amp; Dosen</button>
-      <button data-tab="mahasiswa">Mahasiswa</button>
-      <button data-tab="kelompok">Kelompok</button>
-      <button data-tab="kas">Keuangan</button>
-      <button data-tab="pengumuman">Pengumuman</button>
-      <button data-tab="kalender">Kalender</button>
-    </nav>
-
-    <nav id="menu-admin" hidden>
-      <p class="judul-menu">MENU ADMIN</p>
-      <button data-tab="dashboard">Dashboard</button>
-      <button data-tab="kelola-kas">Kelola Keuangan</button>
-      <button data-tab="kelola-event">Kelola Event</button>
-      <button data-tab="kelola-tugas">Kelola Tugas</button>
-    </nav>
-  </aside>
-
-  <div id="penutup"></div>
-
-  <div id="konten">
-    <header>
-      <button id="tombol-menu" type="button">☰</button>
-      <h1 id="judul-halaman">Beranda</h1>
-      <span id="status-sync"></span>
-      <button id="tombol-admin" type="button">Login admin</button>
-    </header>
-    <main id="isi">Memuat data...</main>
-  </div>
-
-  <nav id="tab-bawah">
-    <button data-tujuan="beranda"><span>⌂</span>Beranda</button>
-    <button data-tujuan="tugas"><span>☑</span>Tugas</button>
-    <button data-tujuan="jadwal"><span>◷</span>Jadwal</button>
-    <button data-tujuan="kas"><span>Rp</span>Keuangan</button>
-    <button data-tujuan="lainnya"><span>☰</span>Lainnya</button>
+<aside id="sidebar">
+  <div class="logo">Web Kelas</div>
+  <nav>
+    <button data-tab="beranda" class="aktif">Beranda</button>
+    <button data-tab="jadwal">Jadwal Kuliah</button>
+    <button data-tab="tugas">Tugas</button>
+    <button data-tab="kelompok">Kelompok</button>
+    <button data-tab="kas">Kas Kelas</button>
+    <button data-tab="pengumuman">Pengumuman</button>
+    <button data-tab="kalender">Kalender</button>
+    <button data-tab="mahasiswa">Mahasiswa</button>
   </nav>
-
-  <dialog id="dialog-login">
-    <form id="form-login">
-      <h2>Login admin</h2>
-      <label>PIN admin
-        <input name="pin" type="password" inputmode="numeric" required>
-      </label>
-      <p id="login-error"></p>
-      <div>
-        <button type="button" id="login-batal">Batal</button>
-        <button type="submit">Masuk</button>
-      </div>
-    </form>
-  </dialog>
-
-  <dialog id="dialog-tugas">
-    <form id="form-tugas">
-      <h2 id="judul-form-tugas">Tambah Tugas</h2>
-      <input type="hidden" name="id">
-      <select name="matkul" required></select>
-      <input name="judul" placeholder="Judul tugas" required>
-      <input name="deadline" type="date" required>
-      <input name="keterangan" placeholder="Keterangan (boleh kosong)">
-      <div>
-        <button type="button" id="tugas-batal">Batal</button>
-        <button type="submit" id="tombol-simpan-tugas">Tambah Tugas</button>
-      </div>
-    </form>
-  </dialog>
-
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-  <script src="app.js"></script>
+  <div class="judul-menu">ADMIN</div>
+  <nav>
+    <button data-tab="dashboard">Dashboard</button>
+    <button data-tab="kelola-kas">Kelola Kas</button>
+  </nav>
+</aside>
+<div id="penutup"></div>
+<div id="konten">
+  <header>
+    <button id="tombol-menu">☰</button>
+    <h1>Beranda</h1>
+    <span id="status-sync">Memuat...</span>
+    <button id="tombol-admin">Login Admin</button>
+  </header>
+  <main id="isi"></main>
+</div>
+<nav id="tab-bawah">
+  <button data-tab="beranda" class="aktif">Beranda</button>
+  <button data-tab="jadwal">Jadwal</button>
+  <button data-tab="tugas">Tugas</button>
+  <button data-tab="kas">Kas</button>
+  <button data-tab="pengumuman">Info</button>
+</nav>
+<script src="app.js"></script>
 </body>
 </html>

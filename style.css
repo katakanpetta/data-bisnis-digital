@@ -1,77 +1,51 @@
-:root{
-  --ink:#172c3a;--muted:#587080;--teal:#087d78;--teal-dark:#075e5a;
-  --pale:#e5f4f1;--paper:#eef3f3;--line:#dce6e7;--garis:#dce6e7;
-  --nav:#122b38;--white:#fff;--radius:16px;
-  --shadow:0 2px 10px #173b4612;--shadow-hover:0 8px 24px #173b4622;
-}
-*,*::before,*::after{box-sizing:border-box}
-[hidden]{display:none!important}
+:root{--ink:#172c3a;--muted:#587080;--teal:#087d78;--teal-dark:#075e5a;--pale:#e5f4f1;--paper:#eef3f3;--line:#dce6e7;--nav:#122b38;--white:#fff;--radius:16px;--shadow:0 2px 10px #173b4612;--shadow-hover:0 8px 24px #173b4622}
+*,*::before,*::after{box-sizing:border-box}[hidden]{display:none!important}
 html,body{overflow-x:hidden;max-width:100%}
 body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;margin:0;background:var(--paper);color:var(--ink);display:flex;line-height:1.5}
-
-/* Sidebar */
 #sidebar{width:248px;min-height:100vh;background:linear-gradient(180deg,#16333f,var(--nav));color:#fff;padding:22px 14px;position:fixed;top:0;bottom:0;left:0;overflow-y:auto;z-index:20;transition:transform .25s}
 .logo{font-size:21px;font-weight:800;padding:4px 12px 22px}
 #sidebar nav{display:grid;gap:4px;margin-bottom:22px}
 #sidebar nav button{text-align:left;padding:11px 14px;border:0;border-radius:11px;background:transparent;color:#c3d6de;font-size:15px;font-family:inherit;cursor:pointer}
 #sidebar nav button:hover{background:#ffffff14;color:#fff}
-#sidebar nav button.aktif{background:var(--teal);color:#fff;font-weight:600;box-shadow:0 4px 14px #087d7855}
+#sidebar nav button.aktif{background:var(--teal);color:#fff;font-weight:600}
 .judul-menu{font-size:11px;font-weight:700;letter-spacing:1.2px;color:#7fa3b0;margin:10px 14px 6px}
-#penutup{display:none;position:fixed;inset:0;background:#0b1e28aa;backdrop-filter:blur(2px);z-index:15}
+#penutup{display:none;position:fixed;inset:0;background:#0b1e28aa;z-index:15}
 #penutup.tampil{display:block}
-
-/* Konten */
 #konten{flex:1;margin-left:248px;min-width:0}
 header{display:flex;align-items:center;gap:12px;padding:14px 22px;background:#ffffffee;backdrop-filter:blur(8px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
 header h1{font-size:19px;margin:0;flex:1}
 #status-sync{color:var(--muted);font-size:13px;white-space:nowrap;background:var(--pale);padding:5px 11px;border-radius:99px}
 #tombol-menu{display:none;border:1px solid var(--line);background:var(--white);border-radius:10px;padding:8px 13px;cursor:pointer;font-size:16px}
 #tombol-admin{background:var(--teal);color:#fff;border:0;border-radius:11px;padding:10px 17px;cursor:pointer;font-family:inherit;font-weight:600}
-#tombol-admin:hover{background:var(--teal-dark)}
 main{padding:24px 22px 90px;max-width:1020px;margin:0 auto}
-main h2{margin:28px 0 14px;font-size:19px}
-main h2:first-child{margin-top:0}
-main h3{margin:18px 0 8px;font-size:16px}
-
-/* Kartu warna */
+main h2{margin:28px 0 14px;font-size:19px}main h2:first-child{margin-top:0}
 .kartu-baris{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-bottom:8px}
-.kartu{background:var(--white);border:1px solid var(--line);border-top:5px solid var(--teal);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;min-width:0;overflow-wrap:anywhere;transition:box-shadow .18s,transform .18s}
-.kartu:hover{box-shadow:var(--shadow-hover);transform:translateY(-2px)}
+.kartu{background:var(--white);border:1px solid var(--line);border-top:5px solid var(--teal);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;min-width:0;overflow-wrap:anywhere}
 .kartu .label{color:var(--muted);font-size:12px;font-weight:700;letter-spacing:.6px;text-transform:uppercase}
-.kartu .angka{font-size:28px;font-weight:800;margin:7px 0 3px;letter-spacing:-.3px}
+.kartu .angka{font-size:28px;font-weight:800;margin:7px 0 3px}
 .kartu .ket{color:var(--muted);font-size:13px}
 .kartu-oren{border-top-color:#f97316}.kartu-oren .label{color:#ea580c}
 .kartu-biru{border-top-color:#2563eb}.kartu-biru .label{color:#2563eb}
 .kartu-teal{border-top-color:#087d78}.kartu-teal .label{color:#087d78}
 .kartu-ungu{border-top-color:#7c3aed}.kartu-ungu .label{color:#7c3aed}
 .panel{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;margin-bottom:16px;overflow-x:auto}
-
-/* Tabel */
 table{width:100%;border-collapse:collapse;background:var(--white)}
 th,td{padding:10px 11px;border-bottom:1px solid var(--line);text-align:left;font-size:14px;vertical-align:top}
 th{color:var(--muted);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;background:#f7fafa;white-space:nowrap}
-tbody tr:nth-child(even) td{background:#fafcfc}
-tr:hover td{background:var(--pale)}
-tr:last-child td{border-bottom:0}
-.lunas{color:#16a34a;font-weight:600}
-.nunggak{color:#dc2626;font-weight:600}
+tbody tr:nth-child(even) td{background:#fafcfc}tr:hover td{background:var(--pale)}tr:last-child td{border-bottom:0}
+.lunas{color:#16a34a;font-weight:600}.nunggak{color:#dc2626;font-weight:600}
 .badge-status{background:#e5f4f1;color:#075e5a;border-radius:99px;padding:3px 10px;font-size:12px;font-weight:600;white-space:nowrap}
 .badge-status.mepet{background:#fee2e2;color:#dc2626}
 .badge-berlangsung{background:#ffedd5;color:#ea580c;border-radius:99px;padding:2px 10px;font-size:12px;margin-left:6px;font-weight:700}
-
-/* Timeline jadwal */
 .timeline{position:relative;padding-left:26px}
 .timeline::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:3px;border-radius:3px;background:linear-gradient(180deg,#f97316,#2563eb)}
-.timeline-item{position:relative;padding:10px 0 16px}
-.timeline-item:last-child{padding-bottom:4px}
+.timeline-item{position:relative;padding:10px 0 16px}.timeline-item:last-child{padding-bottom:4px}
 .timeline-titik{position:absolute;left:-26px;top:14px;width:15px;height:15px;border-radius:50%;background:#cbd5e1;border:3px solid #fff;box-shadow:0 0 0 1.5px var(--line)}
 .timeline-item.berlangsung .timeline-titik{background:#f97316;box-shadow:0 0 0 5px #ffedd5}
 .timeline-jam{color:#ea580c;font-weight:700;font-size:14px}
 .timeline-item.selesai{opacity:.45}
 .timeline-matkul{font-weight:700;font-size:17px;margin:2px 0}
 .timeline-dosen{color:#6b7280;font-size:14px}
-
-/* Grafik */
 .grafik{display:flex;align-items:flex-end;gap:14px;height:160px;padding-top:10px}
 .grafik-kolom{flex:1;display:flex;flex-direction:column;align-items:center;height:100%}
 .grafik-batang{flex:1;display:flex;align-items:flex-end;gap:4px;width:100%;justify-content:center}
@@ -87,88 +61,51 @@ tr:last-child td{border-bottom:0}
 .grafik-isi{display:block;height:100%;min-width:3px;border-radius:99px;background:linear-gradient(90deg,#f97316,#dc2626)}
 .grafik-isi.lunas-bar{width:100%!important;background:#16a34a}
 .grafik-angka{width:86px;flex:none;text-align:right;font-weight:600}
-
-/* Kelompok 1 kotak */
-.kotak-satu{padding:18px}
-.label-matkul{display:block;font-weight:600}
-.label-matkul select{width:100%;margin-top:8px}
+.kotak-satu{padding:18px}.label-matkul{display:block;font-weight:600}.label-matkul select{width:100%;margin-top:8px}
 .info-dosen{margin:16px 0 4px;padding-bottom:14px;border-bottom:1.5px solid var(--line)}
-.info-dosen b{display:block;font-size:18px}
-.info-dosen span{color:#6b7280;font-size:14px}
+.info-dosen b{display:block;font-size:18px}.info-dosen span{color:#6b7280;font-size:14px}
 .baris-kelompok{padding:14px 0;border-bottom:1px solid var(--line)}
 .baris-kelompok:last-child{border-bottom:none;padding-bottom:2px}
-.nama-kelompok{font-weight:700;margin-bottom:4px}
-.anggota-kelompok{line-height:1.55;color:#374151}
-
-/* Pengumuman */
+.nama-kelompok{font-weight:700;margin-bottom:4px}.anggota-kelompok{line-height:1.55;color:#374151}
 .kartu-pengumuman{background:var(--white);border:1px solid var(--line);border-left:5px solid #2563eb;border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;margin-bottom:14px}
-.kartu-pengumuman h3{margin:4px 0 6px}
-.kartu-pengumuman .tgl{color:#2563eb;font-size:13px;font-weight:700}
+.kartu-pengumuman h3{margin:4px 0 6px}.kartu-pengumuman .tgl{color:#2563eb;font-size:13px;font-weight:700}
 .kartu-pengumuman p{margin:0;white-space:pre-line;color:#374151}
-
-/* Kalender */
 .kalender-kepala{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.kalender-kepala h2{margin:0}
-.kalender-nav{display:flex;gap:6px}
+.kalender-kepala h2{margin:0}.kalender-nav{display:flex;gap:6px}
 .kalender-nav button{border:1px solid var(--line);background:var(--white);border-radius:9px;padding:7px 12px;cursor:pointer;font-family:inherit}
 .kalender-ringkas{color:var(--muted);font-size:13px;margin:8px 0 12px}
 .kalender-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
 .kalender-hari{text-align:center;font-size:12px;font-weight:700;color:var(--muted);padding:4px 0}
 .kalender-tgl{position:relative;min-width:0;aspect-ratio:1;border:1px solid transparent;background:#f7fafa;border-radius:11px;cursor:pointer;font-family:inherit;font-size:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
-.kalender-tgl.luar{opacity:.35}
-.kalender-tgl.hari-ini{border-color:#f97316;color:#ea580c;font-weight:800}
+.kalender-tgl.luar{opacity:.35}.kalender-tgl.hari-ini{border-color:#f97316;color:#ea580c;font-weight:800}
 .kalender-tgl.terpilih{background:var(--teal);color:#fff;font-weight:700}
-.kalender-tgl.libur{background:#fee2e2;color:#dc2626}
-.kalender-tgl.terpilih.libur{background:#dc2626;color:#fff}
-.kalender-titik{display:flex;gap:3px;height:6px}
-.kalender-titik i{width:6px;height:6px;border-radius:50%;display:block}
-.titik-pengumuman{background:#f97316}
-.titik-jadwal{background:#2563eb}
-.kalender-detail{margin-top:6px}
+.kalender-tgl.libur{background:#fee2e2;color:#dc2626}.kalender-tgl.terpilih.libur{background:#dc2626;color:#fff}
+.kalender-titik{display:flex;gap:3px;height:6px}.kalender-titik i{width:6px;height:6px;border-radius:50%;display:block}
+.titik-pengumuman{background:#f97316}.titik-jadwal{background:#2563eb}
 .kalender-item{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px 18px;margin-bottom:12px}
-.kalender-item h3{margin:6px 0 4px}
-.kalender-item p{margin:0;color:#6b7280;white-space:pre-line}
+.kalender-item h3{margin:6px 0 4px}.kalender-item p{margin:0;color:#6b7280;white-space:pre-line}
 .kalender-label{display:inline-block;border-radius:99px;padding:2px 10px;font-size:11px;font-weight:800;letter-spacing:.5px;background:#ffedd5;color:#ea580c}
-.kalender-label.biru{background:#dbeafe;color:#2563eb}
-.kalender-label.abu{background:#e5e7eb;color:#4b5563}
+.kalender-label.biru{background:#dbeafe;color:#2563eb}.kalender-label.abu{background:#e5e7eb;color:#4b5563}
 .kalender-aksi{margin-top:10px}
-
-/* Form, tombol, popup */
 form{display:grid;gap:11px}
 input,select,textarea,button{padding:11px 12px;font-size:14px;font-family:inherit;max-width:100%}
 input,select,textarea{border:1px solid var(--line);border-radius:11px;background:var(--white);color:var(--ink)}
 input:focus,select:focus,textarea:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px #087d7826}
 form button{background:var(--teal);color:#fff;border:0;border-radius:11px;cursor:pointer;font-weight:600}
-form button:hover{background:var(--teal-dark)}
 form button:disabled{opacity:.6;cursor:wait}
-.btn-utama{background:var(--teal);color:#fff;border:0;border-radius:11px;padding:11px 17px;cursor:pointer;font-family:inherit;font-weight:600;margin:0 8px 14px 0;box-shadow:0 4px 14px #087d7833}
-.btn-utama:hover{background:var(--teal-dark)}
+.btn-utama{background:var(--teal);color:#fff;border:0;border-radius:11px;padding:11px 17px;cursor:pointer;font-family:inherit;font-weight:600;margin:0 8px 14px 0}
 .btn-edit,.btn-hapus{border:1px solid var(--line);background:var(--white);border-radius:9px;padding:6px 11px;cursor:pointer;font-family:inherit;font-size:13px;margin:0 4px 4px 0}
-.btn-edit:hover{border-color:var(--teal);color:var(--teal-dark);background:var(--pale)}
 .btn-hapus{color:#dc2626}
-.btn-hapus:hover{border-color:#dc2626;background:#fef2f2}
-dialog{border:0;border-radius:20px;padding:24px;width:min(380px,92vw);max-height:88vh;overflow-y:auto;box-shadow:0 24px 60px #0b1e2844}
-dialog::backdrop{background:#0b1e28aa;backdrop-filter:blur(3px)}
-dialog h2{margin-top:0;font-size:19px}
+dialog{border:0;border-radius:20px;padding:24px;width:min(380px,92vw);max-height:88vh;overflow-y:auto}
+dialog::backdrop{background:#0b1e28aa}dialog h2{margin-top:0;font-size:19px}
 dialog input,dialog select,dialog textarea{width:100%}
-dialog form>div{display:flex;gap:8px}
-dialog form>div button{flex:1}
+dialog form>div{display:flex;gap:8px}dialog form>div button{flex:1}
 #login-error{color:#dc2626;margin:0;min-height:1em}
-
-/* Tab bawah HP */
 #tab-bawah{display:none}
-
-/* HP */
 @media(max-width:768px){
-  #sidebar{transform:translateX(-100%);width:264px}
-  #sidebar.buka{transform:translateX(0);box-shadow:12px 0 40px #0b1e2844}
-  #konten{margin-left:0}
-  #tombol-menu{display:block}
-  header{padding:12px 14px}
-  main{padding:16px 14px 96px}
-  .kartu .angka{font-size:24px}
-  th,td{padding:9px}
-  #tab-bawah{display:flex;position:fixed;left:0;right:0;bottom:0;background:#fffffffa;backdrop-filter:blur(8px);border-top:1px solid var(--line);z-index:18;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
-  #tab-bawah button{flex:1;border:0;background:transparent;font-family:inherit;font-size:11px;color:var(--muted);padding:7px 2px;border-radius:10px;cursor:pointer}
-  #tab-bawah button.aktif{background:var(--pale);color:var(--teal-dark);font-weight:700}
-}
+#sidebar{transform:translateX(-100%);width:264px}#sidebar.buka{transform:translateX(0)}
+#konten{margin-left:0}#tombol-menu{display:block}header{padding:12px 14px}
+main{padding:16px 14px 96px}.kartu .angka{font-size:24px}th,td{padding:9px}
+#tab-bawah{display:flex;position:fixed;left:0;right:0;bottom:0;background:#fffffffa;border-top:1px solid var(--line);z-index:18;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+#tab-bawah button{flex:1;border:0;background:transparent;font-family:inherit;font-size:11px;color:var(--muted);padding:7px 2px;border-radius:10px;cursor:pointer}
+#tab-bawah button.aktif{background:var(--pale);color:var(--teal-dark);font-weight:700}}
