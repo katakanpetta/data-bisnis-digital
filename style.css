@@ -289,3 +289,15 @@ dialog form div button{flex:1}
   #tab-bawah button span{font-size:19px;line-height:1.15;font-weight:800}
   #tab-bawah button.aktif{color:var(--oren-gelap);font-weight:800}
 }
+
+/* ===== Perbaikan header HP ===== */
+@media (max-width:768px){
+  header{gap:7px;padding:10px 11px}
+  header h1{
+    font-size:14.5px;min-width:0;
+    overflow:hidden;text-overflow:ellipsis;
+  }
+  #status-sync{display:none}
+  #tombol-admin{padding:8px 12px;font-size:12.5px}
+  .panel-tabel td>*{margin-left:auto}
+}
