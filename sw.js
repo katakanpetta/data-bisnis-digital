@@ -1,4 +1,4 @@
-const CACHE = "bisdig-v3";
+const CACHE = "bisdig-v4";
 const FILE = ["./", "index.html", "style.css", "app.js", "manifest.json", "icon-192.png", "icon-512.png"];
 
 self.addEventListener("install", e => {
