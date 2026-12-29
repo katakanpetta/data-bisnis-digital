@@ -1077,3 +1077,103 @@ document.querySelectorAll("#sidebar nav button").forEach(b => {
 });
 
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");
+
+// ===== Tab bawah (HP) + Grafik Kas =====
+const gayaTab = document.createElement("style");
+gayaTab.textContent = `
+#tab-bawah{display:none}
+@media (max-width:820px){
+  #tombol-menu{display:none !important}
+  body{padding-bottom:76px}
+  #tab-bawah{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:50;
+    background:#fff;border-top:1px solid #e2e8f0;
+    padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+  #tab-bawah button{flex:1;background:none;border:0;cursor:pointer;
+    font-size:11px;color:#94a3b8;display:flex;flex-direction:column;
+    align-items:center;gap:2px;padding:4px 0}
+  #tab-bawah button span{font-size:20px;line-height:1}
+  #tab-bawah button.aktif{color:#0f766e;font-weight:700}
+}`;
+document.head.appendChild(gayaTab);
+
+const tabBawah = document.createElement("nav");
+tabBawah.id = "tab-bawah";
+tabBawah.innerHTML = `
+  <button data-tujuan="beranda"><span>⌂</span>Beranda</button>
+  <button data-tujuan="tugas"><span>☑</span>Tugas</button>
+  <button data-tujuan="jadwal"><span>▦</span>Jadwal</button>
+  <button data-tujuan="kas"><span>◔</span>Keuangan</button>
+  <button data-tujuan="lainnya"><span>☰</span>Lainnya</button>`;
+document.body.appendChild(tabBawah);
+
+tabBawah.addEventListener("click", e => {
+  const btn = e.target.closest("button");
+  if (!btn) return;
+  if (btn.dataset.tujuan === "lainnya") {
+    sidebar.classList.add("buka");
+    penutup.classList.add("tampil");
+  } else {
+    tampilkan(btn.dataset.tujuan);
+  }
+});
+
+function tandaiTabAktif(tab) {
+  tabBawah.querySelectorAll("button").forEach(b =>
+    b.classList.toggle("aktif", b.dataset.tujuan === tab));
+}
+
+let grafikBatang, grafikDonat;
+function gambarGrafik() {
+  if (!window.Chart) {
+    const s = document.createElement("script");
+    s.src = "https://cdn.jsdelivr.net/npm/chart.js";
+    s.onload = gambarGrafik;
+    document.head.appendChild(s);
+    return;
+  }
+  if (!document.querySelector("#grafik-kas")) {
+    const panel = document.createElement("div");
+    panel.className = "panel";
+    panel.innerHTML = `<h3>Kas masuk vs keluar</h3>
+      <canvas id="grafik-kas" height="200"></canvas>
+      <h3 style="margin-top:20px">Lunas vs nunggak kas</h3>
+      <canvas id="grafik-lunas" height="200"></canvas>`;
+    document.querySelector("#isi .kartu-baris")?.after(panel);
+  }
+  const perBulan = {};
+  (data.Kas || []).forEach(k => {
+    const b = String(k.Tanggal).slice(0, 7);
+    perBulan[b] ??= { masuk: 0, keluar: 0 };
+    perBulan[b][k.Jenis === "Masuk" ? "masuk" : "keluar"] += Number(k.Jumlah || 0);
+  });
+  const bulan = Object.keys(perBulan).sort();
+  grafikBatang?.destroy();
+  grafikBatang = new Chart(document.querySelector("#grafik-kas"), {
+    type: "bar",
+    data: { labels: bulan.map(namaBulan), datasets: [
+      { label: "Masuk", data: bulan.map(b => perBulan[b].masuk),
+        backgroundColor: "#0f766e", borderRadius: 6 },
+      { label: "Keluar", data: bulan.map(b => perBulan[b].keluar),
+        backgroundColor: "#f43f5e", borderRadius: 6 } ] },
+    options: { plugins: { tooltip: { callbacks: {
+      label: c => c.dataset.label + ": " + rupiah(c.parsed.y) } } } }
+  });
+  const mhs = data.Mahasiswa || [];
+  const lunas = mhs.filter(m => kurangKas(m) === 0).length;
+  grafikDonat?.destroy();
+  grafikDonat = new Chart(document.querySelector("#grafik-lunas"), {
+    type: "doughnut",
+    data: { labels: ["Lunas", "Nunggak"], datasets: [{
+      data: [lunas, mhs.length - lunas],
+      backgroundColor: ["#0f766e", "#f59e0b"] }] }
+  });
+}
+
+const tampilkanAsli = tampilkan;
+tampilkan = function (tab) {
+  tampilkanAsli(tab);
+  tandaiTabAktif(tab);
+  if (tab === "kas") gambarGrafik();
+};
+tandaiTabAktif(tabAktif);
+if (tabAktif === "kas") gambarGrafik();
