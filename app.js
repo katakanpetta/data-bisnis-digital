@@ -1248,3 +1248,29 @@ tombolInstal.addEventListener("click", async () => {
 window.addEventListener("appinstalled", () => {
   tombolInstal.hidden = true;
 });
+
+// ===== Pengumuman urgent di beranda (H-2 s/d hari H) =====
+function tampilPengumumanUrgent() {
+  document.querySelector("#pengumuman-urgent")?.remove();
+
+  const hariIni = new Date();
+  hariIni.setHours(0, 0, 0, 0);
+
+  const urgent = dataPengumuman
+    .map(p => ({ ...p, selisih: Math.round((new Date(p.tanggal) - hariIni) / 86400000) }))
+    .filter(p => p.selisih >= 0 && p.selisih <= 2)
+    .sort((a, b) => a.selisih - b.selisih);
+
+  if (!urgent.length) return;
+
+  const wadah = document.createElement("div");
+  wadah.id = "pengumuman-urgent";
+  wadah.innerHTML = urgent.map(p => `
+    <div class="urgent-item">
+      <span class="urgent-label">📢 ${p.selisih === 0 ? "HARI INI" : "H-" + p.selisih}</span>
+      <h3>${p.judul}</h3>
+      <p>${p.isi}</p>
+    </div>`).join("");
+
+  document.querySelector("#halaman-beranda").prepend(wadah);
+}
