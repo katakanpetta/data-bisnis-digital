@@ -1215,7 +1215,45 @@ function gambarGrafik() {
   });
 }
 
-
+halaman.kalender = function () {
+  const [th, bl] = bulanKalender.split("-").map(Number);
+  const awal = new Date(th, bl - 1, 1);
+  const mulai = new Date(th, bl - 1, 1 - ((awal.getDay() + 6) % 7));
+  const hariIni = isoLokal(new Date());
+  const namaHari = ["Minggu","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"];
+  const isiTgl = iso => ({
+    jadwal: (data.Jadwal || []).filter(j =>
+      j.Hari === namaHari[new Date(iso + "T00:00:00").getDay()]),
+    tugas: (data.Tugas || []).filter(t => t.Deadline === iso),
+    pengumuman: (data.Pengumuman || []).filter(p => p.Tanggal === iso)
+  });
+  let sel = "";
+  for (let i = 0; i < 42; i++) {
+    const d = new Date(mulai); d.setDate(mulai.getDate() + i);
+    const iso = isoLokal(d), x = isiTgl(iso);
+    sel += `<button type="button" class="kalender-tgl ${d.getMonth() !== bl - 1 ? "luar" : ""} ${iso === hariIni ? "hari-ini" : ""} ${iso === tglTerpilih ? "terpilih" : ""}" data-tgl="${iso}">${d.getDate()}
+      <span class="kalender-titik">${x.jadwal.length ? `<i class="titik-jadwal"></i>` : ""}${x.tugas.length ? `<i class="titik-tugas"></i>` : ""}${x.pengumuman.length ? `<i class="titik-pengumuman"></i>` : ""}</span></button>`;
+  }
+  const x = isiTgl(tglTerpilih);
+  const item = (label, kelas, judul, isi) =>
+    `<div class="panel"><span class="kalender-label ${kelas}">${label}</span>
+     <h3 style="margin:6px 0 4px">${judul}</h3><div style="color:var(--abu);white-space:pre-line">${isi}</div></div>`;
+  return `<div class="panel">
+      <div class="kalender-kepala"><h2 style="margin:0">${namaBulan(bulanKalender)}</h2>
+        <div class="kalender-nav">
+          <button type="button" id="bln-lalu">‹</button>
+          <button type="button" id="bln-ini">Hari ini</button>
+          <button type="button" id="bln-depan">›</button>
+        </div></div>
+      <p style="color:var(--abu);font-size:13px;margin:8px 0 12px">🔵 kuliah · 🟠 deadline tugas · ⚫ pengumuman</p>
+      <div class="kalender-grid">${["Sen","Sel","Rab","Kam","Jum","Sab","Min"].map(h => `<div class="kalender-hari">${h}</div>`).join("")}${sel}</div>
+    </div>
+    <h2>${namaHari[new Date(tglTerpilih + "T00:00:00").getDay()]}, ${tanggalIndo(tglTerpilih)}</h2>
+    ${x.pengumuman.map(p => item("PENGUMUMAN", "", p.Judul, p.Isi)).join("")}
+    ${x.tugas.map(t => item("DEADLINE", "", t.Judul, t["Mata Kuliah"] + (t.Keterangan ? "\n" + t.Keterangan : ""))).join("")}
+    ${x.jadwal.map(j => item("KULIAH", "biru", j["Mata Kuliah"], j["Jam Mulai"] + " - " + j["Jam Selesai"] + " · " + j.Dosen)).join("")}
+    ${!x.jadwal.length && !x.tugas.length && !x.pengumuman.length ? `<div class="panel">Ga ada apa2 di tanggal ini.</div>` : ""}`;
+};
 
 const tampilkanAsli = tampilkan;
 tampilkan = function (tab) {
