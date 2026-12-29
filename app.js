@@ -306,6 +306,18 @@ const halaman = {
       `<tr><td>${t["Mata Kuliah"]}</td><td>${t.Judul}</td>
        <td>${t.Deadline}<br>${statusDeadline(t.Deadline)}</td></tr>`).join("");
     const pengumuman = pengumumanUrut().slice(0, 3);
+    const hariIniTgl = new Date();
+    hariIniTgl.setHours(0, 0, 0, 0);
+    const bannerUrgent = pengumumanUrut()
+      .map(p => ({ ...p, selisih: Math.round((new Date(p.Tanggal) - hariIniTgl) / 86400000) }))
+      .filter(p => p.selisih >= 0 && p.selisih <= 2)
+      .map(p => `
+        <div class="urgent-item" style="margin-bottom:14px">
+          <span class="urgent-label">📢 ${p.selisih === 0 ? "HARI INI" : "H-" + p.selisih}</span>
+          <h3>${p.Judul}</h3>
+          <p>${p.Isi}</p>
+        </div>`)
+      .join("");    
     const namaHari = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
     const hariIni = namaHari[new Date().getDay()];
     const jadwalHariIni = (data.Jadwal || [])
@@ -314,7 +326,7 @@ const halaman = {
     const barisJadwal = jadwalHariIni.map(j =>
       `<tr><td>${j["Jam Mulai"]} - ${j["Jam Selesai"]}</td>
        <td>${j["Mata Kuliah"]}</td><td>${j.Dosen}</td></tr>`).join("");
-    return `<div class="panel">
+        return `${bannerUrgent}<div class="panel">
         <input id="cari-global" type="search" style="width:100%"
           placeholder="Cari nama, dosen, matkul, tugas, pengumuman...">
       </div>
