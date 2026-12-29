@@ -319,3 +319,47 @@ dialog form div button{flex:1}
 }
 .urgent-item h3{margin:0 0 4px;font-size:17px}
 .urgent-item p{margin:0;font-size:14px;opacity:.95;white-space:pre-line}
+
+/* ===== Kalender ===== */
+#sidebar nav button[data-tab="kalender"]::before{content:"▦"}
+.kalender-kepala{
+  display:flex;align-items:center;
+  justify-content:space-between;gap:10px;
+}
+.kalender-nav{display:flex;gap:6px}
+.kalender-nav button{
+  border:1px solid var(--garis);background:#fff;border-radius:9px;
+  padding:7px 12px;cursor:pointer;font-family:inherit;font-weight:700;
+}
+.kalender-grid{
+  display:grid;grid-template-columns:repeat(7,1fr);gap:4px;
+}
+.kalender-hari{
+  text-align:center;font-size:12px;font-weight:700;
+  color:var(--abu);padding:4px 0;
+}
+.kalender-tgl{
+  position:relative;min-width:0;aspect-ratio:1;
+  border:1px solid transparent;background:#f9fafb;border-radius:11px;
+  cursor:pointer;font-family:inherit;font-size:14px;
+  display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:3px;padding:0;
+}
+.kalender-tgl.luar{opacity:.35}
+.kalender-tgl.hari-ini{
+  border-color:var(--oren);color:var(--oren-gelap);font-weight:800;
+}
+.kalender-tgl.terpilih{
+  background:var(--hitam);color:#fff;font-weight:700;
+}
+.kalender-titik{display:flex;gap:3px;height:6px}
+.kalender-titik i{width:6px;height:6px;border-radius:50%;display:block}
+.titik-jadwal{background:var(--biru)}
+.titik-tugas{background:var(--oren)}
+.titik-pengumuman{background:var(--hitam)}
+.kalender-label{
+  display:inline-block;border-radius:99px;padding:2px 10px;
+  font-size:11px;font-weight:800;letter-spacing:.05em;
+  background:#ffedd5;color:var(--oren-gelap);
+}
+.kalender-label.biru{background:#dbeafe;color:var(--biru)}
