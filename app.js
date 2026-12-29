@@ -320,7 +320,6 @@ const halaman = {
       `<tr><td>${j["Jam Mulai"]} - ${j["Jam Selesai"]}</td>
        <td>${j["Mata Kuliah"]}</td><td>${j.Dosen}</td></tr>`).join("");
     return `<div class="panel">
-    
         <input id="cari-global" type="search" style="width:100%"
           placeholder="Cari nama, dosen, matkul, tugas, pengumuman...">
       </div>
