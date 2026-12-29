@@ -1,4 +1,4 @@
-const API_URL="TEMPEL_URL_APPS_SCRIPT_LAMA_DI_SINI";
+const API_URL="https://script.google.com/macros/s/AKfycbzFsW48ZS-6xk4_Hz9KlD6-6eNR_J07VJxO3DFrQ_NG3yRzSfb5SKoHOCyartSP3_Jg/exec";
 const KAS_PER_MINGGU=5000,MULAI_KAS="2026-01-05";
 let data={},tabAktif="beranda",bulanDipilih="",matkulKelompok="";
 let tglTerpilih=isoDari(new Date()),bulanKalender=tglTerpilih.slice(0,7);
