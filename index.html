@@ -4,31 +4,33 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>BISNIS DIGITAL</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#000000">
-<link rel="apple-touch-icon" href="icon-192.png">
+  <meta name="theme-color" content="#111827">
+  <link rel="apple-touch-icon" href="icon-192.png">
 </head>
 <body>
   <aside id="sidebar">
-    <div class="logo">🎓 BISNIS DIGITAL</div>
+    <div class="logo">BISNIS DIGITAL</div>
 
     <nav id="menu-umum">
-      <button data-tab="beranda">🏠 Beranda</button>
-      <button data-tab="tugas">📚 Tugas</button>
-      <button data-tab="jadwal">🗓️ Jadwal &amp; Dosen</button>
-      <button data-tab="mahasiswa">👥 Mahasiswa</button>
-      <button data-tab="kelompok">🧩 Kelompok</button>
-      <button data-tab="kas">💰 Kas Kelas</button>
-      <button data-tab="pengumuman">📣 Pengumuman</button>
+      <button data-tab="beranda">Beranda</button>
+      <button data-tab="tugas">Tugas</button>
+      <button data-tab="jadwal">Jadwal &amp; Dosen</button>
+      <button data-tab="mahasiswa">Mahasiswa</button>
+      <button data-tab="kelompok">Kelompok</button>
+      <button data-tab="kas">Keuangan</button>
+      <button data-tab="pengumuman">Pengumuman</button>
     </nav>
 
     <nav id="menu-admin" hidden>
       <p class="judul-menu">MENU ADMIN</p>
-      <button data-tab="dashboard">📊 Dashboard</button>
-      <button data-tab="kelola-kas">💸 Kelola Kas</button>
-      <button data-tab="kelola-event">🎉 Kelola Event</button>
-      <button data-tab="kelola-tugas">✏️ Kelola Tugas</button>
+      <button data-tab="dashboard">Dashboard</button>
+      <button data-tab="kelola-kas">Kelola Keuangan</button>
+      <button data-tab="kelola-event">Kelola Event</button>
+      <button data-tab="kelola-tugas">Kelola Tugas</button>
     </nav>
   </aside>
 
@@ -43,6 +45,14 @@
     </header>
     <main id="isi">Memuat data...</main>
   </div>
+
+  <nav id="tab-bawah">
+    <button data-tujuan="beranda"><span>⌂</span>Beranda</button>
+    <button data-tujuan="tugas"><span>☑</span>Tugas</button>
+    <button data-tujuan="jadwal"><span>◷</span>Jadwal</button>
+    <button data-tujuan="kas"><span>Rp</span>Keuangan</button>
+    <button data-tujuan="lainnya"><span>☰</span>Lainnya</button>
+  </nav>
 
   <dialog id="dialog-login">
     <form id="form-login">
@@ -73,6 +83,7 @@
     </form>
   </dialog>
 
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
