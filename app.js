@@ -28,7 +28,7 @@ document.querySelector('[data-tab="kelola-event"]').hidden = true;
 const JUDUL = {
   beranda: "Beranda", tugas: "Tugas", jadwal: "Jadwal & Dosen",
   mahasiswa: "Mahasiswa", kelompok: "Kelompok", kas: "Keuangan",
-  pengumuman: "Pengumuman", dashboard: "Dashboard Admin",
+  pengumuman: "Pengumuman", kalender: "Kalender", dashboard: "Dashboard Admin",
   "kelola-kas": "Kelola Keuangan", "kelola-tugas": "Kelola Tugas"
 };
 
