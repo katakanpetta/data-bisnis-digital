@@ -47,9 +47,9 @@ function statusDeadline(deadline) {
   const batas = new Date(deadline + "T00:00:00");
   const sisa = Math.round((batas - hariIni) / (24 * 60 * 60 * 1000));
   if (sisa < 0) return `<span class="nunggak">Lewat ${-sisa} hari</span>`;
-  if (sisa === 0) return `<span style="color:#d97706;font-weight:600">Hari ini!</span>`;
-  if (sisa <= 2) return `<span style="color:#d97706;font-weight:600">Sisa ${sisa} hari</span>`;
-  return `<span style="color:var(--muted)">Sisa ${sisa} hari</span>`;
+    if (sisa === 0) return `<span style="color:#ea580c;font-weight:700">Hari ini!</span>`;
+  if (sisa <= 2) return `<span style="color:#ea580c;font-weight:700">Sisa ${sisa} hari</span>`;
+  return `<span style="color:#64748b">Sisa ${sisa} hari</span>`;
 }
 
 function daftarSenin() {
@@ -188,8 +188,8 @@ function kartu(label, angka, ket) {
 }
 function bar(persen) {
   const p = Math.min(100, Math.max(0, persen));
-  return `<div style="background:var(--pale);border-radius:99px;height:12px;overflow:hidden">
-    <div style="background:var(--teal);height:100%;width:${p}%"></div></div>`;
+  return `<div style="background:#ffedd5;border-radius:99px;height:12px;overflow:hidden">
+    <div style="background:linear-gradient(90deg,#f97316,#2563eb);height:100%;width:${p}%"></div></div>`;
 }
 
 function kartuPengumuman(p, admin) {
