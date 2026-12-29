@@ -327,7 +327,7 @@ const halaman = {
       urgent.map(p => `<div class="urgent-item">
         <span class="urgent-label">📢 ${labelH(p.Tanggal).toUpperCase()}</span>
         <h3>${p.Judul}</h3><p>${p.Isi}</p></div>`).join("") + `</div>` : "";    
-       return bannerUrgent <div class="panel">
+       return bannerUrgent `<div class="panel">`
         <input id="cari-global" type="search" style="width:100%"
           placeholder="Cari nama, dosen, matkul, tugas, pengumuman...">
       </div>
