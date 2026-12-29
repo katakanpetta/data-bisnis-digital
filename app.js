@@ -1071,40 +1071,8 @@ document.querySelectorAll("#sidebar nav button").forEach(b =>
 gambarLogin();
 muat();
 
-// ---------- Buang emot di menu, ikon dr CSS aja ----------
-document.querySelectorAll("#sidebar nav button").forEach(b => {
-  b.textContent = b.textContent.replace(/^[^\p{L}]+/u, "").trim();
-});
-
-if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");
-
-// ===== Tab bawah (HP) + Grafik Kas =====
-const gayaTab = document.createElement("style");
-gayaTab.textContent = `
-#tab-bawah{display:none}
-@media (max-width:820px){
-  #tombol-menu{display:none !important}
-  body{padding-bottom:76px}
-  #tab-bawah{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:50;
-    background:#fff;border-top:1px solid #e2e8f0;
-    padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
-  #tab-bawah button{flex:1;background:none;border:0;cursor:pointer;
-    font-size:11px;color:#94a3b8;display:flex;flex-direction:column;
-    align-items:center;gap:2px;padding:4px 0}
-  #tab-bawah button span{font-size:20px;line-height:1}
-  #tab-bawah button.aktif{color:#0f766e;font-weight:700}
-}`;
-document.head.appendChild(gayaTab);
-
-const tabBawah = document.createElement("nav");
-tabBawah.id = "tab-bawah";
-tabBawah.innerHTML = `
-  <button data-tujuan="beranda"><span>⌂</span>Beranda</button>
-  <button data-tujuan="tugas"><span>☑</span>Tugas</button>
-  <button data-tujuan="jadwal"><span>▦</span>Jadwal</button>
-  <button data-tujuan="kas"><span>◔</span>Keuangan</button>
-  <button data-tujuan="lainnya"><span>☰</span>Lainnya</button>`;
-document.body.appendChild(tabBawah);
+// ===== Fitur tampilan: tab bawah, hero, timeline, grafik =====
+const tabBawah = document.querySelector("#tab-bawah");
 
 tabBawah.addEventListener("click", e => {
   const btn = e.target.closest("button");
@@ -1117,189 +1085,50 @@ tabBawah.addEventListener("click", e => {
   }
 });
 
-function tandaiTabAktif(tab) {
+function tandaiTabBawah(tab) {
   tabBawah.querySelectorAll("button").forEach(b =>
     b.classList.toggle("aktif", b.dataset.tujuan === tab));
 }
 
-let grafikBatang, grafikDonat;
-function gambarGrafik() {
-  if (!window.Chart) {
-    const s = document.createElement("script");
-    s.src = "https://cdn.jsdelivr.net/npm/chart.js";
-    s.onload = gambarGrafik;
-    document.head.appendChild(s);
-    return;
-  }
-  if (!document.querySelector("#grafik-kas")) {
-    const panel = document.createElement("div");
-    panel.className = "panel";
-    panel.innerHTML = `<h3>Kas masuk vs keluar</h3>
-      <canvas id="grafik-kas" height="200"></canvas>
-      <h3 style="margin-top:20px">Lunas vs nunggak kas</h3>
-      <canvas id="grafik-lunas" height="200"></canvas>`;
-    document.querySelector("#isi .kartu-baris")?.after(panel);
-  }
-  const perBulan = {};
-  (data.Kas || []).forEach(k => {
-    const b = String(k.Tanggal).slice(0, 7);
-    perBulan[b] ??= { masuk: 0, keluar: 0 };
-    perBulan[b][k.Jenis === "Masuk" ? "masuk" : "keluar"] += Number(k.Jumlah || 0);
-  });
-  const bulan = Object.keys(perBulan).sort();
-  grafikBatang?.destroy();
-  grafikBatang = new Chart(document.querySelector("#grafik-kas"), {
-    type: "bar",
-    data: { labels: bulan.map(namaBulan), datasets: [
-      { label: "Masuk", data: bulan.map(b => perBulan[b].masuk),
-        backgroundColor: "#0f766e", borderRadius: 6 },
-      { label: "Keluar", data: bulan.map(b => perBulan[b].keluar),
-        backgroundColor: "#f43f5e", borderRadius: 6 } ] },
-    options: { plugins: { tooltip: { callbacks: {
-      label: c => c.dataset.label + ": " + rupiah(c.parsed.y) } } } }
-  });
-  const mhs = data.Mahasiswa || [];
-  const lunas = mhs.filter(m => kurangKas(m) === 0).length;
-  grafikDonat?.destroy();
-  grafikDonat = new Chart(document.querySelector("#grafik-lunas"), {
-    type: "doughnut",
-    data: { labels: ["Lunas", "Nunggak"], datasets: [{
-      data: [lunas, mhs.length - lunas],
-      backgroundColor: ["#0f766e", "#f59e0b"] }] }
+function beriLabelTabel() {
+  document.querySelectorAll("#isi table").forEach(tabelEl => {
+    const panel = tabelEl.closest(".panel");
+    const header = [...tabelEl.querySelectorAll("tr:first-child th")]
+      .map(th => th.textContent.trim());
+    const kalender = header.some(h => h.startsWith("Mg "));
+    if (panel) panel.classList.add(kalender ? "panel-geser" : "panel-tabel");
+    tabelEl.querySelectorAll("tr").forEach((tr, i) => {
+      if (i === 0) return;
+      [...tr.cells].forEach((td, j) => td.dataset.label = header[j] || "");
+    });
   });
 }
 
-const tampilkanAsli = tampilkan;
-tampilkan = function (tab) {
-  tampilkanAsli(tab);
-  tandaiTabAktif(tab);
-  if (tab === "kas") gambarGrafik();
-};
-tandaiTabAktif(tabAktif);
-if (tabAktif === "kas") gambarGrafik();
-
-// ===== ROMBAK TAMPILAN PREMIUM =====
-const font = document.createElement("link");
-font.rel = "stylesheet";
-font.href = "https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap";
-document.head.appendChild(font);
-
-const gayaPremium = document.createElement("style");
-gayaPremium.textContent = `
-:root{--teal:#0d9488;--pale:#ccfbf1;--muted:#64748b}
-*{font-family:"Plus Jakarta Sans",system-ui,sans-serif !important}
-body{background:
-  radial-gradient(600px 400px at 100% -5%,#99f6e4 0,transparent 60%),
-  radial-gradient(500px 350px at -10% 30%,#bae6fd 0,transparent 60%),
-  #f1f5f9;min-height:100vh}
-#isi{max-width:1100px;margin:0 auto;padding:18px 16px 30px}
-#isi>*{animation:naik .45s ease both}
-#isi>*:nth-child(2){animation-delay:.05s}
-#isi>*:nth-child(3){animation-delay:.1s}
-#isi>*:nth-child(4){animation-delay:.15s}
-#isi>*:nth-child(5){animation-delay:.2s}
-@keyframes naik{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-h2{font-size:19px;font-weight:800;color:#0f172a;margin:26px 2px 12px}
-.panel{background:rgba(255,255,255,.82);backdrop-filter:blur(10px);
-  border:1px solid rgba(255,255,255,.9);border-radius:20px;padding:18px;
-  box-shadow:0 10px 30px rgba(15,23,42,.07);margin-bottom:14px;overflow-x:auto}
-.kartu-baris{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:6px}
-.kartu{border-radius:20px;padding:18px;color:#fff;position:relative;overflow:hidden;
-  box-shadow:0 12px 26px rgba(13,148,136,.28)}
-.kartu:nth-child(4n+1){background:linear-gradient(135deg,#0d9488,#115e59)}
-.kartu:nth-child(4n+2){background:linear-gradient(135deg,#0284c7,#1e40af)}
-.kartu:nth-child(4n+3){background:linear-gradient(135deg,#7c3aed,#4c1d95)}
-.kartu:nth-child(4n+4){background:linear-gradient(135deg,#f59e0b,#b45309)}
-.kartu::after{content:"";position:absolute;width:110px;height:110px;border-radius:50%;
-  background:rgba(255,255,255,.14);right:-35px;top:-35px}
-.kartu .label{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.85}
-.kartu .angka{font-size:27px;font-weight:800;margin:6px 0 2px}
-.kartu .ket{font-size:12px;opacity:.85}
-table{width:100%;border-collapse:collapse;font-size:14px}
-th{text-align:left;color:var(--muted);font-size:11px;letter-spacing:.06em;
-  text-transform:uppercase;padding:8px 10px;border-bottom:2px solid #e2e8f0}
-td{padding:11px 10px;border-bottom:1px solid #f1f5f9;color:#1e293b}
-tr:last-child td{border-bottom:0}
-tbody tr:hover,tr:hover td{background:#f0fdfa}
-input,select{border:1.5px solid #e2e8f0 !important;border-radius:14px !important;
-  padding:12px 14px !important;font-size:14px;background:#fff;outline:none}
-input:focus,select:focus{border-color:var(--teal) !important;
-  box-shadow:0 0 0 4px rgba(13,148,136,.15)}
-.btn-utama{background:linear-gradient(135deg,#14b8a6,#0f766e);color:#fff;border:0;
-  padding:12px 20px;border-radius:99px;font-weight:700;cursor:pointer;
-  box-shadow:0 8px 20px rgba(13,148,136,.35);margin-bottom:14px}
-.btn-edit,.btn-hapus{border:0;border-radius:99px;padding:6px 13px;
-  font-size:12px;font-weight:700;cursor:pointer}
-.btn-edit{background:#ccfbf1;color:#115e59}
-.btn-hapus{background:#ffe4e6;color:#be123c}
-.lunas{color:#059669;font-weight:700}
-.nunggak{color:#e11d48;font-weight:700}
-#sidebar{background:linear-gradient(180deg,#042f2e,#0f766e) !important;color:#fff}
-#sidebar button{color:#ccfbf1 !important;background:transparent;border:0;
-  border-radius:12px;padding:11px 14px;text-align:left;cursor:pointer;font-weight:600}
-#sidebar button:hover{background:rgba(255,255,255,.12)}
-.hero{background:linear-gradient(120deg,#042f2e,#0d9488 55%,#0ea5e9);
-  border-radius:24px;padding:24px;color:#fff;margin-bottom:16px;
-  box-shadow:0 18px 38px rgba(13,148,136,.35);position:relative;overflow:hidden}
-.hero::after{content:"";position:absolute;width:220px;height:220px;border-radius:50%;
-  background:rgba(255,255,255,.12);right:-70px;top:-90px}
-.hero h1{margin:0;font-size:25px;font-weight:800}
-.hero p{margin:6px 0 0;opacity:.88;font-size:14px}
-.timeline{position:relative;margin:6px 0 2px 8px;padding-left:34px}
-.timeline::before{content:"";position:absolute;left:9px;top:12px;bottom:12px;width:3px;
-  border-radius:99px;background:linear-gradient(180deg,#14b8a6,#38bdf8,#a78bfa)}
-.tl-item{position:relative;padding:10px 0 16px}
-.tl-item::before{content:"";position:absolute;left:-34px;top:14px;width:15px;height:15px;
-  border-radius:50%;background:#fff;border:4px solid #14b8a6;z-index:1}
-.tl-item.selesai{opacity:.45}
-.tl-item.selesai::before{border-color:#94a3b8;background:#cbd5e1}
-.tl-item.berlangsung::before{border-color:#f59e0b;background:#fbbf24;
-  animation:kedip 1.2s ease-in-out infinite}
-@keyframes kedip{0%,100%{box-shadow:0 0 0 0 rgba(245,158,11,.5)}
-  50%{box-shadow:0 0 0 10px rgba(245,158,11,0)}}
-.tl-jam{font-size:12px;font-weight:800;color:#0d9488;letter-spacing:.04em}
-.tl-matkul{font-size:16px;font-weight:800;color:#0f172a;margin:2px 0}
-.tl-dosen{font-size:13px;color:var(--muted)}
-.tl-badge{display:inline-block;font-size:11px;font-weight:800;border-radius:99px;
-  padding:3px 10px;margin-left:8px;vertical-align:2px}
-.tl-badge.live{background:#fef3c7;color:#b45309}
-.tl-badge.next{background:#ccfbf1;color:#115e59}
-@media (max-width:820px){
-  #tab-bawah{left:12px !important;right:12px;bottom:12px !important;
-    border-radius:24px;border:1px solid rgba(255,255,255,.8) !important;
-    background:rgba(255,255,255,.88) !important;backdrop-filter:blur(14px);
-    box-shadow:0 16px 36px rgba(15,23,42,.2);padding:8px 6px !important}
-  body{padding-bottom:104px}
-}`;
-document.head.appendChild(gayaPremium);
-
-function menitDari(teks) {
+const menitDari = teks => {
   const m = String(teks).match(/(\d{1,2})[:.](\d{2})/);
   return m ? Number(m[1]) * 60 + Number(m[2]) : null;
-}
+};
 
 function percantikBeranda() {
-  const isiEl = document.querySelector("#isi");
-  if (!isiEl || isiEl.querySelector(".hero")) return;
-  const hariIni = new Date().toLocaleDateString("id-ID",
-    { weekday: "long", day: "numeric", month: "long", year: "numeric" });
   const jam = new Date().getHours();
   const sapa = jam < 11 ? "Selamat pagi" : jam < 15 ? "Selamat siang"
     : jam < 19 ? "Selamat sore" : "Selamat malam";
+  const tanggal = new Date().toLocaleDateString("id-ID",
+    { weekday: "long", day: "numeric", month: "long", year: "numeric" });
   const hero = document.createElement("div");
   hero.className = "hero";
-  hero.innerHTML = `<h1>${sapa} 👋</h1>
-    <p>${hariIni} · Kelas Bisnis Digital</p>`;
-  isiEl.prepend(hero);
+  hero.innerHTML = `<h1>${sapa} 👋</h1><p>${tanggal} · Kelas Bisnis Digital</p>`;
+  isi.prepend(hero);
 
-  const judulJadwal = [...isiEl.querySelectorAll("h2")]
+  const judulJadwal = [...isi.querySelectorAll("h2")]
     .find(h => h.textContent.includes("Jadwal hari ini"));
   const panel = judulJadwal?.nextElementSibling;
   const baris = panel ? [...panel.querySelectorAll("tr")].slice(1) : [];
   if (!panel || !baris.length || baris[0].cells.length < 3) return;
   const sekarang = new Date().getHours() * 60 + new Date().getMinutes();
   let adaBerikutnya = false;
-  const items = baris.map(tr => {
+  panel.classList.remove("panel-tabel");
+  panel.innerHTML = `<div class="timeline">` + baris.map(tr => {
     const [jamTeks, matkul, dosen] = [...tr.cells].map(c => c.textContent.trim());
     const [mulai, selesai] = jamTeks.split("-").map(menitDari);
     let kelas = "", badge = "";
@@ -1315,89 +1144,58 @@ function percantikBeranda() {
       <div class="tl-jam">${jamTeks}${badge}</div>
       <div class="tl-matkul">${matkul}</div>
       <div class="tl-dosen">${dosen}</div></div>`;
-  }).join("");
-  panel.innerHTML = `<div class="timeline">${items}</div>`;
+  }).join("") + `</div>`;
 }
 
-const tampilkanSebelumRombak = tampilkan;
-tampilkan = function (tab) {
-  tampilkanSebelumRombak(tab);
-  if (tab === "beranda") percantikBeranda();
-};
-if (tabAktif === "beranda") percantikBeranda();
-
-// ===== PATCH WARNA OREN-BIRU + TABEL HP =====
-const gayaPatch = document.createElement("style");
-gayaPatch.textContent = `
-:root{--teal:#ea580c;--pale:#ffedd5;--muted:#64748b}
-body{background:#f8fafc}
-.hero{background:linear-gradient(120deg,#111827,#1e3a8a 60%,#2563eb);
-  box-shadow:0 16px 34px rgba(17,24,39,.28)}
-.hero::after{background:rgba(249,115,22,.35)}
-.panel{background:#fff;border:1px solid #e5e7eb;
-  box-shadow:0 6px 20px rgba(17,24,39,.05)}
-.kartu{background:#fff !important;color:#111827;
-  border:1px solid #e5e7eb;border-top:5px solid #f97316;
-  box-shadow:0 6px 20px rgba(17,24,39,.06)}
-.kartu:nth-child(even){border-top-color:#2563eb}
-.kartu::after{display:none}
-.kartu .label{color:#ea580c !important;opacity:1}
-.kartu:nth-child(even) .label{color:#2563eb !important}
-.kartu .angka{color:#111827}
-.kartu .ket{color:#64748b !important;opacity:1}
-#sidebar{background:#111827 !important}
-#sidebar button{background:transparent !important;color:#e5e7eb !important}
-#sidebar button:hover{background:rgba(255,255,255,.1) !important}
-#sidebar .aktif,#sidebar button.aktif{background:#f97316 !important;color:#fff !important}
-.btn-utama{background:#f97316;box-shadow:0 8px 20px rgba(249,115,22,.3)}
-.btn-edit{background:#dbeafe;color:#1d4ed8}
-input:focus,select:focus{border-color:#f97316 !important;
-  box-shadow:0 0 0 4px rgba(249,115,22,.15)}
-.timeline::before{background:linear-gradient(180deg,#f97316,#2563eb)}
-.tl-item::before{border-color:#f97316}
-.tl-jam{color:#ea580c}
-.tl-badge.next{background:#dbeafe;color:#1d4ed8}
-#tab-bawah button.aktif{color:#ea580c}
-@media (max-width:820px){
-  .panel{overflow-x:visible}
-  table,tbody,tr,td{display:block;width:100%}
-  tr:first-child{display:none}
-  tr{background:#fff;border:1px solid #e5e7eb;border-radius:16px;
-    padding:8px 14px;margin-bottom:10px}
-  td{display:flex;justify-content:space-between;gap:16px;
-    padding:7px 0;border-bottom:1px dashed #f1f5f9;text-align:right}
-  td:last-child{border-bottom:0}
-  td::before{content:attr(data-label);color:#94a3b8;font-size:11px;
-    font-weight:700;letter-spacing:.05em;text-transform:uppercase;
-    text-align:left;padding-top:2px}
-  td:first-child{font-weight:800;color:#111827;font-size:15px}
-  td:first-child::before{display:none}
-}`;
-document.head.appendChild(gayaPatch);
-
-function beriLabelTabel() {
-  document.querySelectorAll("#isi table").forEach(tabelEl => {
-    const header = [...tabelEl.querySelectorAll("tr:first-child th")]
-      .map(th => th.textContent.trim());
-    tabelEl.querySelectorAll("tr").forEach((tr, i) => {
-      if (i === 0) return;
-      [...tr.cells].forEach((td, j) => td.dataset.label = header[j] || "");
-    });
+let grafikBatang, grafikDonat;
+function gambarGrafik() {
+  if (!window.Chart) return;
+  if (!document.querySelector("#grafik-kas")) {
+    const panel = document.createElement("div");
+    panel.className = "panel";
+    panel.innerHTML = `<h3>Kas masuk vs keluar</h3>
+      <canvas id="grafik-kas" height="200"></canvas>
+      <h3>Lunas vs nunggak kas</h3>
+      <canvas id="grafik-lunas" height="200"></canvas>`;
+    document.querySelector("#isi .kartu-baris")?.after(panel);
+  }
+  const perBulan = {};
+  (data.Kas || []).forEach(k => {
+    const b = String(k.Tanggal).slice(0, 7);
+    perBulan[b] ??= { masuk: 0, keluar: 0 };
+    perBulan[b][k.Jenis === "Masuk" ? "masuk" : "keluar"] += Number(k.Jumlah || 0);
   });
-  if (typeof grafikBatang !== "undefined" && grafikBatang) {
-    grafikBatang.data.datasets[0].backgroundColor = "#2563eb";
-    grafikBatang.data.datasets[1].backgroundColor = "#f97316";
-    grafikBatang.update();
-  }
-  if (typeof grafikDonat !== "undefined" && grafikDonat) {
-    grafikDonat.data.datasets[0].backgroundColor = ["#2563eb", "#f97316"];
-    grafikDonat.update();
-  }
+  const bulan = Object.keys(perBulan).sort();
+  grafikBatang?.destroy();
+  grafikBatang = new Chart(document.querySelector("#grafik-kas"), {
+    type: "bar",
+    data: { labels: bulan.map(namaBulan), datasets: [
+      { label: "Masuk", data: bulan.map(b => perBulan[b].masuk),
+        backgroundColor: "#2563eb", borderRadius: 6 },
+      { label: "Keluar", data: bulan.map(b => perBulan[b].keluar),
+        backgroundColor: "#f97316", borderRadius: 6 } ] },
+    options: { plugins: { tooltip: { callbacks: {
+      label: c => c.dataset.label + ": " + rupiah(c.parsed.y) } } } }
+  });
+  const mhs = data.Mahasiswa || [];
+  const lunas = mhs.filter(m => kurangKas(m) === 0).length;
+  grafikDonat?.destroy();
+  grafikDonat = new Chart(document.querySelector("#grafik-lunas"), {
+    type: "doughnut",
+    data: { labels: ["Lunas", "Nunggak"], datasets: [{
+      data: [lunas, mhs.length - lunas],
+      backgroundColor: ["#2563eb", "#f97316"] }] }
+  });
 }
 
-const tampilkanSebelumPatch = tampilkan;
+const tampilkanAsli = tampilkan;
 tampilkan = function (tab) {
-  tampilkanSebelumPatch(tab);
+  tampilkanAsli(tab);
+  tandaiTabBawah(tabAktif);
   beriLabelTabel();
+  if (tabAktif === "beranda") percantikBeranda();
+  if (tabAktif === "kas") gambarGrafik();
 };
+tandaiTabBawah(tabAktif);
 beriLabelTabel();
+if (tabAktif === "beranda") percantikBeranda();
