@@ -320,14 +320,7 @@ const halaman = {
       `<tr><td>${j["Jam Mulai"]} - ${j["Jam Selesai"]}</td>
        <td>${j["Mata Kuliah"]}</td><td>${j.Dosen}</td></tr>`).join("");
     return `<div class="panel">
-        const urgent = pengumumanUrut().filter(p => {
-      const s = selisihHari(p.Tanggal);
-      return s >= 0 && s <= 3;
-    });
-    const bannerUrgent = urgent.length ? `<div id="pengumuman-urgent">` +
-      urgent.map(p => `<div class="urgent-item">
-        <span class="urgent-label">📢 ${labelH(p.Tanggal).toUpperCase()}</span>
-        <h3>${p.Judul}</h3><p>${p.Isi}</p></div>`).join("") + `</div>` : "";
+    
         <input id="cari-global" type="search" style="width:100%"
           placeholder="Cari nama, dosen, matkul, tugas, pengumuman...">
       </div>
