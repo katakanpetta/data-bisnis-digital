@@ -1,4 +1,4 @@
-const CACHE = "bisdig-v4";
+const CACHE = "bisdig-v5";
 const FILE = ["./", "index.html", "style.css", "app.js", "manifest.json", "icon-192.png", "icon-512.png"];
 
 self.addEventListener("install", e => {
@@ -14,7 +14,6 @@ self.addEventListener("activate", e => {
 
 self.addEventListener("fetch", e => {
   const url = new URL(e.request.url);
-  // Cuma urus file web sendiri, sisanya biarin lewat
   if (e.request.method !== "GET" || url.origin !== location.origin) return;
   e.respondWith(
     fetch(e.request)
