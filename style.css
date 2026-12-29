@@ -298,3 +298,9 @@ dialog form div button{flex:1}
   #tombol-admin{padding:8px 12px;font-size:12.5px}
   .panel-tabel td>*{margin-left:auto}
 }
+#pengumuman-urgent{margin-bottom:14px;display:grid;gap:10px}
+.urgent-item{background:linear-gradient(120deg,var(--oren),var(--oren-gelap));color:#fff;border-radius:18px;padding:16px 18px;animation:urgent-denyut 1.6s ease-in-out infinite}
+@keyframes urgent-denyut{0%,100%{box-shadow:0 12px 28px rgba(249,115,22,.35)}50%{box-shadow:0 12px 34px rgba(249,115,22,.65)}}
+.urgent-label{display:inline-block;background:#fff;color:var(--oren-gelap);font-size:11px;font-weight:900;letter-spacing:.06em;padding:3px 10px;border-radius:99px;margin-bottom:8px}
+.urgent-item h3{margin:0 0 4px;font-size:17px}
+.urgent-item p{margin:0;font-size:14px;opacity:.95;white-space:pre-line}
