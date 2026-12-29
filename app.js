@@ -637,6 +637,24 @@ function tampilkan(tab) {
   pasang(".btn-edit-bayar", b => bukaFormBayar((data["Event Bayar"] || []).find(x => String(x.ID) === b.dataset.id)));
   pasang(".btn-hapus-bayar", b => hapusBaris("Event Bayar", b));
   klik("#buka-target-event", bukaFormTarget);
+    pasang(".kalender-tgl", b => {
+    tglTerpilih = b.dataset.tgl;
+    bulanKalender = tglTerpilih.slice(0, 7);
+    tampilkan("kalender");
+  });
+  const geserBulan = n => {
+    const [a, b] = bulanKalender.split("-").map(Number);
+    const d = new Date(a, b - 1 + n, 1);
+    bulanKalender = kunciBulan(d);
+    tampilkan("kalender");
+  };
+  klik("#bln-lalu", () => geserBulan(-1));
+  klik("#bln-depan", () => geserBulan(1));
+  klik("#bln-ini", () => {
+    tglTerpilih = isoLokal(new Date());
+    bulanKalender = tglTerpilih.slice(0, 7);
+    tampilkan("kalender");
+  });
 }
 
 async function hapusBaris(sheet, tombol) {
