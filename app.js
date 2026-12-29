@@ -1177,3 +1177,151 @@ tampilkan = function (tab) {
 };
 tandaiTabAktif(tabAktif);
 if (tabAktif === "kas") gambarGrafik();
+
+// ===== ROMBAK TAMPILAN PREMIUM =====
+const font = document.createElement("link");
+font.rel = "stylesheet";
+font.href = "https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap";
+document.head.appendChild(font);
+
+const gayaPremium = document.createElement("style");
+gayaPremium.textContent = `
+:root{--teal:#0d9488;--pale:#ccfbf1;--muted:#64748b}
+*{font-family:"Plus Jakarta Sans",system-ui,sans-serif !important}
+body{background:
+  radial-gradient(600px 400px at 100% -5%,#99f6e4 0,transparent 60%),
+  radial-gradient(500px 350px at -10% 30%,#bae6fd 0,transparent 60%),
+  #f1f5f9;min-height:100vh}
+#isi{max-width:1100px;margin:0 auto;padding:18px 16px 30px}
+#isi>*{animation:naik .45s ease both}
+#isi>*:nth-child(2){animation-delay:.05s}
+#isi>*:nth-child(3){animation-delay:.1s}
+#isi>*:nth-child(4){animation-delay:.15s}
+#isi>*:nth-child(5){animation-delay:.2s}
+@keyframes naik{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+h2{font-size:19px;font-weight:800;color:#0f172a;margin:26px 2px 12px}
+.panel{background:rgba(255,255,255,.82);backdrop-filter:blur(10px);
+  border:1px solid rgba(255,255,255,.9);border-radius:20px;padding:18px;
+  box-shadow:0 10px 30px rgba(15,23,42,.07);margin-bottom:14px;overflow-x:auto}
+.kartu-baris{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:6px}
+.kartu{border-radius:20px;padding:18px;color:#fff;position:relative;overflow:hidden;
+  box-shadow:0 12px 26px rgba(13,148,136,.28)}
+.kartu:nth-child(4n+1){background:linear-gradient(135deg,#0d9488,#115e59)}
+.kartu:nth-child(4n+2){background:linear-gradient(135deg,#0284c7,#1e40af)}
+.kartu:nth-child(4n+3){background:linear-gradient(135deg,#7c3aed,#4c1d95)}
+.kartu:nth-child(4n+4){background:linear-gradient(135deg,#f59e0b,#b45309)}
+.kartu::after{content:"";position:absolute;width:110px;height:110px;border-radius:50%;
+  background:rgba(255,255,255,.14);right:-35px;top:-35px}
+.kartu .label{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.85}
+.kartu .angka{font-size:27px;font-weight:800;margin:6px 0 2px}
+.kartu .ket{font-size:12px;opacity:.85}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;color:var(--muted);font-size:11px;letter-spacing:.06em;
+  text-transform:uppercase;padding:8px 10px;border-bottom:2px solid #e2e8f0}
+td{padding:11px 10px;border-bottom:1px solid #f1f5f9;color:#1e293b}
+tr:last-child td{border-bottom:0}
+tbody tr:hover,tr:hover td{background:#f0fdfa}
+input,select{border:1.5px solid #e2e8f0 !important;border-radius:14px !important;
+  padding:12px 14px !important;font-size:14px;background:#fff;outline:none}
+input:focus,select:focus{border-color:var(--teal) !important;
+  box-shadow:0 0 0 4px rgba(13,148,136,.15)}
+.btn-utama{background:linear-gradient(135deg,#14b8a6,#0f766e);color:#fff;border:0;
+  padding:12px 20px;border-radius:99px;font-weight:700;cursor:pointer;
+  box-shadow:0 8px 20px rgba(13,148,136,.35);margin-bottom:14px}
+.btn-edit,.btn-hapus{border:0;border-radius:99px;padding:6px 13px;
+  font-size:12px;font-weight:700;cursor:pointer}
+.btn-edit{background:#ccfbf1;color:#115e59}
+.btn-hapus{background:#ffe4e6;color:#be123c}
+.lunas{color:#059669;font-weight:700}
+.nunggak{color:#e11d48;font-weight:700}
+#sidebar{background:linear-gradient(180deg,#042f2e,#0f766e) !important;color:#fff}
+#sidebar button{color:#ccfbf1 !important;background:transparent;border:0;
+  border-radius:12px;padding:11px 14px;text-align:left;cursor:pointer;font-weight:600}
+#sidebar button:hover{background:rgba(255,255,255,.12)}
+.hero{background:linear-gradient(120deg,#042f2e,#0d9488 55%,#0ea5e9);
+  border-radius:24px;padding:24px;color:#fff;margin-bottom:16px;
+  box-shadow:0 18px 38px rgba(13,148,136,.35);position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;width:220px;height:220px;border-radius:50%;
+  background:rgba(255,255,255,.12);right:-70px;top:-90px}
+.hero h1{margin:0;font-size:25px;font-weight:800}
+.hero p{margin:6px 0 0;opacity:.88;font-size:14px}
+.timeline{position:relative;margin:6px 0 2px 8px;padding-left:34px}
+.timeline::before{content:"";position:absolute;left:9px;top:12px;bottom:12px;width:3px;
+  border-radius:99px;background:linear-gradient(180deg,#14b8a6,#38bdf8,#a78bfa)}
+.tl-item{position:relative;padding:10px 0 16px}
+.tl-item::before{content:"";position:absolute;left:-34px;top:14px;width:15px;height:15px;
+  border-radius:50%;background:#fff;border:4px solid #14b8a6;z-index:1}
+.tl-item.selesai{opacity:.45}
+.tl-item.selesai::before{border-color:#94a3b8;background:#cbd5e1}
+.tl-item.berlangsung::before{border-color:#f59e0b;background:#fbbf24;
+  animation:kedip 1.2s ease-in-out infinite}
+@keyframes kedip{0%,100%{box-shadow:0 0 0 0 rgba(245,158,11,.5)}
+  50%{box-shadow:0 0 0 10px rgba(245,158,11,0)}}
+.tl-jam{font-size:12px;font-weight:800;color:#0d9488;letter-spacing:.04em}
+.tl-matkul{font-size:16px;font-weight:800;color:#0f172a;margin:2px 0}
+.tl-dosen{font-size:13px;color:var(--muted)}
+.tl-badge{display:inline-block;font-size:11px;font-weight:800;border-radius:99px;
+  padding:3px 10px;margin-left:8px;vertical-align:2px}
+.tl-badge.live{background:#fef3c7;color:#b45309}
+.tl-badge.next{background:#ccfbf1;color:#115e59}
+@media (max-width:820px){
+  #tab-bawah{left:12px !important;right:12px;bottom:12px !important;
+    border-radius:24px;border:1px solid rgba(255,255,255,.8) !important;
+    background:rgba(255,255,255,.88) !important;backdrop-filter:blur(14px);
+    box-shadow:0 16px 36px rgba(15,23,42,.2);padding:8px 6px !important}
+  body{padding-bottom:104px}
+}`;
+document.head.appendChild(gayaPremium);
+
+function menitDari(teks) {
+  const m = String(teks).match(/(\d{1,2})[:.](\d{2})/);
+  return m ? Number(m[1]) * 60 + Number(m[2]) : null;
+}
+
+function percantikBeranda() {
+  const isiEl = document.querySelector("#isi");
+  if (!isiEl || isiEl.querySelector(".hero")) return;
+  const hariIni = new Date().toLocaleDateString("id-ID",
+    { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+  const jam = new Date().getHours();
+  const sapa = jam < 11 ? "Selamat pagi" : jam < 15 ? "Selamat siang"
+    : jam < 19 ? "Selamat sore" : "Selamat malam";
+  const hero = document.createElement("div");
+  hero.className = "hero";
+  hero.innerHTML = `<h1>${sapa} 👋</h1>
+    <p>${hariIni} · Kelas Bisnis Digital</p>`;
+  isiEl.prepend(hero);
+
+  const judulJadwal = [...isiEl.querySelectorAll("h2")]
+    .find(h => h.textContent.includes("Jadwal hari ini"));
+  const panel = judulJadwal?.nextElementSibling;
+  const baris = panel ? [...panel.querySelectorAll("tr")].slice(1) : [];
+  if (!panel || !baris.length || baris[0].cells.length < 3) return;
+  const sekarang = new Date().getHours() * 60 + new Date().getMinutes();
+  let adaBerikutnya = false;
+  const items = baris.map(tr => {
+    const [jamTeks, matkul, dosen] = [...tr.cells].map(c => c.textContent.trim());
+    const [mulai, selesai] = jamTeks.split("-").map(menitDari);
+    let kelas = "", badge = "";
+    if (selesai !== null && sekarang > selesai) kelas = "selesai";
+    else if (mulai !== null && sekarang >= mulai) {
+      kelas = "berlangsung";
+      badge = `<span class="tl-badge live">● Sedang berlangsung</span>`;
+    } else if (!adaBerikutnya) {
+      adaBerikutnya = true;
+      badge = `<span class="tl-badge next">Berikutnya</span>`;
+    }
+    return `<div class="tl-item ${kelas}">
+      <div class="tl-jam">${jamTeks}${badge}</div>
+      <div class="tl-matkul">${matkul}</div>
+      <div class="tl-dosen">${dosen}</div></div>`;
+  }).join("");
+  panel.innerHTML = `<div class="timeline">${items}</div>`;
+}
+
+const tampilkanSebelumRombak = tampilkan;
+tampilkan = function (tab) {
+  tampilkanSebelumRombak(tab);
+  if (tab === "beranda") percantikBeranda();
+};
+if (tabAktif === "beranda") percantikBeranda();
