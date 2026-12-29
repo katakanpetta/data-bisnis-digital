@@ -329,3 +329,37 @@ dialog form div button{flex:1}
 }
 .urgent-item h3{margin:0 0 4px;font-size:18px}
 .urgent-item p{margin:0;font-size:14px;opacity:.95}
+
+/* ===== Kalender ===== */
+#sidebar nav button[data-tab="kalender"]::before{content:"📅";font-size:13px}
+.kalender-kepala{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.kalender-kepala h2{margin:0;font-size:20px}
+.kalender-nav{display:flex;gap:6px}
+.kalender-nav button{padding:6px 12px;border:0;border-radius:8px;background:var(--pale);color:var(--oren-gelap);cursor:pointer;font-size:15px;font-family:inherit;font-weight:700}
+.kalender-ringkas{background:#fff7ed;border:1px solid #fed7aa;border-radius:12px;padding:10px 14px;margin-bottom:12px;font-size:14px}
+.kalender-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.kalender-hari{text-align:center;font-weight:800;font-size:12px;padding:6px 0;color:var(--oren-gelap)}
+.kalender-tgl{position:relative;min-height:52px;border:1px solid #f3f4f6;border-radius:10px;background:#fff;cursor:pointer;padding:6px;text-align:left;font-size:14px;font-family:inherit;color:var(--hitam)}
+.kalender-tgl.luar{opacity:.35}
+.kalender-tgl.hari-ini{outline:2px solid var(--oren);font-weight:800}
+.kalender-tgl.terpilih{background:var(--oren);color:#fff}
+.kalender-tgl.libur{background:#f3f4f6;color:var(--abu)}
+.kalender-tgl.terpilih.libur{background:#9ca3af;color:#fff}
+.kalender-titik{display:flex;gap:3px;margin-top:4px}
+.kalender-titik i{width:7px;height:7px;border-radius:50%;display:block}
+.titik-pengumuman{background:var(--oren)}
+.titik-jadwal{background:var(--biru)}
+.kalender-tgl.terpilih .titik-pengumuman,
+.kalender-tgl.terpilih .titik-jadwal{background:#fff}
+.kalender-detail{margin-top:14px}
+.kalender-item{border:1px solid var(--garis);border-radius:12px;padding:12px 14px;margin-bottom:10px;background:#fff}
+.kalender-item h3{margin:0 0 4px;font-size:16px}
+.kalender-item p{margin:0;font-size:14px}
+.kalender-label{display:inline-block;font-size:11px;font-weight:800;padding:2px 8px;border-radius:99px;background:var(--pale);color:var(--oren-gelap);margin-bottom:6px}
+.kalender-label.biru{background:#dbeafe;color:var(--biru)}
+.kalender-label.abu{background:#e5e7eb;color:#374151}
+.kalender-aksi{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+@media (max-width:768px){
+  .kalender-tgl{min-height:46px;padding:5px;font-size:13px}
+  .kalender-kepala h2{font-size:17px}
+}
