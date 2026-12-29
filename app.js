@@ -1325,3 +1325,79 @@ tampilkan = function (tab) {
   if (tab === "beranda") percantikBeranda();
 };
 if (tabAktif === "beranda") percantikBeranda();
+
+// ===== PATCH WARNA OREN-BIRU + TABEL HP =====
+const gayaPatch = document.createElement("style");
+gayaPatch.textContent = `
+:root{--teal:#ea580c;--pale:#ffedd5;--muted:#64748b}
+body{background:#f8fafc}
+.hero{background:linear-gradient(120deg,#111827,#1e3a8a 60%,#2563eb);
+  box-shadow:0 16px 34px rgba(17,24,39,.28)}
+.hero::after{background:rgba(249,115,22,.35)}
+.panel{background:#fff;border:1px solid #e5e7eb;
+  box-shadow:0 6px 20px rgba(17,24,39,.05)}
+.kartu{background:#fff !important;color:#111827;
+  border:1px solid #e5e7eb;border-top:5px solid #f97316;
+  box-shadow:0 6px 20px rgba(17,24,39,.06)}
+.kartu:nth-child(even){border-top-color:#2563eb}
+.kartu::after{display:none}
+.kartu .label{color:#ea580c !important;opacity:1}
+.kartu:nth-child(even) .label{color:#2563eb !important}
+.kartu .angka{color:#111827}
+.kartu .ket{color:#64748b !important;opacity:1}
+#sidebar{background:#111827 !important}
+#sidebar button{background:transparent !important;color:#e5e7eb !important}
+#sidebar button:hover{background:rgba(255,255,255,.1) !important}
+#sidebar .aktif,#sidebar button.aktif{background:#f97316 !important;color:#fff !important}
+.btn-utama{background:#f97316;box-shadow:0 8px 20px rgba(249,115,22,.3)}
+.btn-edit{background:#dbeafe;color:#1d4ed8}
+input:focus,select:focus{border-color:#f97316 !important;
+  box-shadow:0 0 0 4px rgba(249,115,22,.15)}
+.timeline::before{background:linear-gradient(180deg,#f97316,#2563eb)}
+.tl-item::before{border-color:#f97316}
+.tl-jam{color:#ea580c}
+.tl-badge.next{background:#dbeafe;color:#1d4ed8}
+#tab-bawah button.aktif{color:#ea580c}
+@media (max-width:820px){
+  .panel{overflow-x:visible}
+  table,tbody,tr,td{display:block;width:100%}
+  tr:first-child{display:none}
+  tr{background:#fff;border:1px solid #e5e7eb;border-radius:16px;
+    padding:8px 14px;margin-bottom:10px}
+  td{display:flex;justify-content:space-between;gap:16px;
+    padding:7px 0;border-bottom:1px dashed #f1f5f9;text-align:right}
+  td:last-child{border-bottom:0}
+  td::before{content:attr(data-label);color:#94a3b8;font-size:11px;
+    font-weight:700;letter-spacing:.05em;text-transform:uppercase;
+    text-align:left;padding-top:2px}
+  td:first-child{font-weight:800;color:#111827;font-size:15px}
+  td:first-child::before{display:none}
+}`;
+document.head.appendChild(gayaPatch);
+
+function beriLabelTabel() {
+  document.querySelectorAll("#isi table").forEach(tabelEl => {
+    const header = [...tabelEl.querySelectorAll("tr:first-child th")]
+      .map(th => th.textContent.trim());
+    tabelEl.querySelectorAll("tr").forEach((tr, i) => {
+      if (i === 0) return;
+      [...tr.cells].forEach((td, j) => td.dataset.label = header[j] || "");
+    });
+  });
+  if (typeof grafikBatang !== "undefined" && grafikBatang) {
+    grafikBatang.data.datasets[0].backgroundColor = "#2563eb";
+    grafikBatang.data.datasets[1].backgroundColor = "#f97316";
+    grafikBatang.update();
+  }
+  if (typeof grafikDonat !== "undefined" && grafikDonat) {
+    grafikDonat.data.datasets[0].backgroundColor = ["#2563eb", "#f97316"];
+    grafikDonat.update();
+  }
+}
+
+const tampilkanSebelumPatch = tampilkan;
+tampilkan = function (tab) {
+  tampilkanSebelumPatch(tab);
+  beriLabelTabel();
+};
+beriLabelTabel();
