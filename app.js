@@ -203,9 +203,22 @@ function kartuPengumuman(p, admin) {
     </div>` : ""}
   </div>`;
 }
+const selisihHari = tgl => {
+  const hariIni = new Date(); hariIni.setHours(0, 0, 0, 0);
+  return Math.round((new Date(tgl + "T00:00:00") - hariIni) / 86400000);
+};
 const pengumumanUrut = () => [...(data.Pengumuman || [])]
-  .sort((a, b) => String(b.Tanggal).localeCompare(String(a.Tanggal)) ||
-    Number(b.ID) - Number(a.ID));
+  .sort((a, b) => {
+    const x = selisihHari(a.Tanggal), y = selisihHari(b.Tanggal);
+    if (x >= 0 && y >= 0) return x - y;   // H-0, H-1, H-2, ... makin jauh
+    if (x >= 0) return -1;                // yg akan datang di atas yg udh lewat
+    if (y >= 0) return 1;
+    return y - x;                         // yg udh lewat: paling baru dulu
+  });
+const labelH = tgl => {
+  const s = selisihHari(tgl);
+  return s === 0 ? "Hari ini" : s > 0 ? "H-" + s : Math.abs(s) + " hari lalu";
+};
 
 function tabelTanggungan() {
   const baris = (data.Mahasiswa || []).map(m => {
