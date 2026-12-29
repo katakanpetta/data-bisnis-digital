@@ -36,9 +36,9 @@ body{
   font-size:17px;font-weight:800;letter-spacing:-.3px;
   padding:4px 12px 22px;display:flex;align-items:center;gap:10px;
 }
-.logo::before{
-  content:"";width:24px;height:24px;flex:none;border-radius:7px;
-  background:linear-gradient(135deg,var(--oren),var(--biru));
+.logo img{
+  width:36px;height:36px;flex:none;
+  border-radius:10px;object-fit:cover;
 }
 #sidebar nav{display:grid;gap:3px;margin-bottom:22px}
 #sidebar nav button{
